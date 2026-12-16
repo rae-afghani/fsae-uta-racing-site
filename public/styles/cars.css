@@ -1,0 +1,58 @@
+.car-timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+/* Continuous vertical line */
+.car-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 3px;
+  background: #0064b1;
+}
+
+/* Individual vehicle section */
+.timeline-entry {
+  position: relative;
+  padding-bottom: 60px;
+}
+
+/* Inactive timeline dot */
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -37px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #0064b1;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Active timeline dot */
+.timeline-entry.active::before {
+  background: white;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+}
+
+.timeline-year {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #0064b1;
+  transition: color 0.3s;
+}
+
+/* Optional: highlight the year too */
+.timeline-entry.active .timeline-year {
+  color: white;
+}
+
+.timeline-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
